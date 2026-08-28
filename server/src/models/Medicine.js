@@ -46,6 +46,15 @@ const medicineSchema = new mongoose.Schema(
         values: MEDICINE_UNITS,
         message: '{VALUE} is not a valid medicine selling unit'
       }
+    },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+      index: true
+    },
+    deletedAt: {
+      type: Date,
+      default: null
     }
   },
   {

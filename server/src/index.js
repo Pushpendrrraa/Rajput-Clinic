@@ -5,6 +5,9 @@ import mongoose from 'mongoose'
 import connectDB from './config/db.js'
 import authRoutes from './routes/authRoutes.js'
 import expiryRoutes from './routes/expiryRoutes.js'
+import medicineRoutes from './routes/medicineRoutes.js'
+import batchRoutes from './routes/batchRoutes.js'
+import notificationRoutes from './routes/notificationRoutes.js'
 
 dotenv.config()
 
@@ -21,6 +24,9 @@ app.use(express.json())
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/expiry', expiryRoutes)
+app.use('/api/medicines', medicineRoutes)
+app.use('/api/batches', batchRoutes)
+app.use('/api/notifications', notificationRoutes)
 
 
 const dbStateMap = {
