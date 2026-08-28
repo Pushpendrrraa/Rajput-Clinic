@@ -3,6 +3,7 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import mongoose from 'mongoose'
 import connectDB from './config/db.js'
+import authRoutes from './routes/authRoutes.js'
 import expiryRoutes from './routes/expiryRoutes.js'
 
 dotenv.config()
@@ -18,7 +19,9 @@ app.use(cors())
 app.use(express.json())
 
 // Routes
+app.use('/api/auth', authRoutes)
 app.use('/api/expiry', expiryRoutes)
+
 
 const dbStateMap = {
   0: 'disconnected',
